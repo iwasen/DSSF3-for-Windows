@@ -82,7 +82,7 @@ void CFftWnd::DrawScaleCrf(const FFTWINDOW *pFftWindow, int nLeft, int nTop, int
 		t1 = m_fTimeStep / (10 * m_nCrfRange);
 	else
 		t1 = m_fTimeStep / (5 * m_nCrfRange);
-	t1 *= 500.0 / pFftWindow->m_nScaleWidth;
+	t1 *= 550.0 / CDpi::OriginalDpi(pFftWindow->m_nScaleWidth);
 
 	step = pow(10.0, floor(log10(t1)));
 	t2 = t1 / step;
