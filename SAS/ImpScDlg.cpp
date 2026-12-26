@@ -63,9 +63,6 @@ BOOL CImpScDlg::OnInitDialog()
 	m_cScColSpace = setData.ImpSC.nColSpace;
 	m_cScRowSpace = setData.ImpSC.nRowSpace;
 
-	if (!CheckMMLib())
-		m_cMMLIB.EnableWindow(FALSE);
-
 	EnableControl();
 
 	return TRUE;
@@ -136,6 +133,11 @@ void CImpScDlg::SaveSetData()
 
 void CImpScDlg::OnMmlib()
 {
+	if (!CheckMMLib()) {
+		if (!ExecMMLib(this))
+			return;
+	}
+
 	SaveSetData();
 
 	EndDialog(IDC_MMLIB);

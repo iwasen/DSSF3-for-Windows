@@ -1,6 +1,5 @@
 #include "StdAfx.h"
 #include "AutoRec.h"
-#include "Common.h"
 #include "Global.h"
 
 CAutoRec::CAutoRec(void)

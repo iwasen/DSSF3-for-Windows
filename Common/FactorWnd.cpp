@@ -87,11 +87,11 @@ void CFactorWnd::OnPaint()
 
 		if (m_nMouseMode == MOUSE_DRAG) {
 			POINT point[5]{
-				{ m_pointDragStart },
+				m_pointDragStart,
 				{ m_pointDragStart.x, m_pointDragEnd.y },
-				{ m_pointDragEnd },
+				m_pointDragEnd,
 				{ m_pointDragEnd.x, m_pointDragStart.y },
-				{ m_pointDragStart }
+				m_pointDragStart
 			};
 			CPen *pPenOrg = m_dcMem2.SelectObject(&m_penDrag);
 			m_dcMem2.Polyline(point, 5);
@@ -433,16 +433,9 @@ void CFactorWnd::DispGraph(double fStepTime, double fStartTime, double fDispTime
 				m_dcMem.LineTo(x, m_nScaleBottom);
 
 				POINT point[3]{
-					{
-						.x = x,
-						.y = m_nScaleTop - 2
-					},{
-						.x = x - 5,
-						.y = m_nScaleTop - 9
-					},{
-						.x = x + 5,
-						.y = m_nScaleTop - 9
-					}
+					{ .x = x, .y = m_nScaleTop - 2 },
+					{ .x = x - 5, .y = m_nScaleTop - 9 },
+					{ .x = x + 5, .y = m_nScaleTop - 9 }
 				};
 				m_dcMem.SelectObject(&m_penGray);
 				m_dcMem.SelectObject(&m_brushMarker);
@@ -466,10 +459,7 @@ void CFactorWnd::DispGraph(double fStepTime, double fStartTime, double fDispTime
 		REMARK_INFO remark{
 			.nRemark = 1,
 			.remarks{
-				{
-					.pen = NULL,
-					.text = m_sTitle
-				}
+				{ .pen = NULL, .text = m_sTitle }
 			}
 		};
 		m_wndRemark.DispRemarks(&remark);
@@ -570,8 +560,8 @@ void CFactorWnd::OnMouseMove(UINT nFlags, CPoint point)
 			break;
 		case MOUSE_ZOOM_AREA:
 			{
-				CPoint pointStart{ point - m_pointZoomArea };
-				CPoint pointEnd{ pointStart + m_rectZoom.Size() };
+				CPoint pointStart(point - m_pointZoomArea);
+				CPoint pointEnd(pointStart + m_rectZoom.Size());
 
 				SGraphDrag drag{
 					.fStartX = (double)(pointStart.x - m_nScaleLeft) / m_nScaleWidth,

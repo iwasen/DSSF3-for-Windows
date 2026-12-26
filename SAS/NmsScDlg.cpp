@@ -72,9 +72,6 @@ BOOL CNmsScDlg::OnInitDialog()
 	m_cScColSpace = setData.NmsSC.nColSpace;
 	m_cScRowSpace = setData.NmsSC.nRowSpace;
 
-	if (!CheckMMLib())
-		m_cMMLIB.EnableWindow(FALSE);
-
 	EnableControl();
 
 	return TRUE;
@@ -146,6 +143,11 @@ void CNmsScDlg::SaveSetData()
 
 void CNmsScDlg::OnMmlib()
 {
+	if (!CheckMMLib()) {
+		if (!ExecMMLib(this))
+			return;
+	}
+
 	SaveSetData();
 
 	EndDialog(IDC_MMLIB);

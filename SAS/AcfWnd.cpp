@@ -252,16 +252,9 @@ void CAcfWnd::DispGraph1(double totalTime, double startTime, double dispTime, co
 		REMARK_INFO remark{
 			.nRemark = 3,
 			.remarks{
-				{
-					.pen = &m_penData,
-					.text = m_sTitle
-				},{
-					.pen = &m_penLine1,
-					.text = str1
-				},{
-					.pen = &m_penLine2,
-					.text = str2
-				}
+				{ .pen = &m_penData, .text = m_sTitle },
+				{ .pen = &m_penLine1, .text = str1 },
+				{ .pen = &m_penLine2, .text = str2 }
 			}
 		};
 		m_wndRemark.DispRemarks(&remark);
@@ -328,16 +321,9 @@ void CAcfWnd::DispGraph2(double totalTime, double startTime, double dispTime, co
 		REMARK_INFO remark{
 			.nRemark = 3,
 			.remarks{
-				{
-					.pen = &m_penData,
-					.text = m_sTitle
-				},{
-					.pen = &m_penLine1,
-					.text = str1
-				},{
-					.pen = &m_penLine2,
-					.text = str2
-				}
+				{ .pen = &m_penData, .text = m_sTitle },
+				{ .pen = &m_penLine1, .text = str1 },
+				{ .pen = &m_penLine2, .text = str2 }
 			}
 		};
 		m_wndRemark.DispRemarks(&remark);

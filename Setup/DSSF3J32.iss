@@ -15,6 +15,7 @@ SolidCompression=yes
 OutputDir=Installer
 AppPublisher=Yoshimasa Electronic Inc.
 SetupIconFile=compiler:SetupClassicIcon.ico
+MinVersion=6.1
 
 [Languages]
 Name: japanese; MessagesFile: compiler:Languages\Japanese.isl

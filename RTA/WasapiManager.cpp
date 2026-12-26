@@ -384,7 +384,7 @@ HRESULT CWasapiManager::OpenSub(PIMMDeviceCollection &pDeviceCollection, PIMMDev
 
 	// フォーマットの構築
 	ZeroMemory(&oWaveFormat, sizeof(oWaveFormat));
-	oWaveFormat.Format.cbSize = sizeof(WAVEFORMATEXTENSIBLE);
+	oWaveFormat.Format.cbSize				= sizeof(WAVEFORMATEXTENSIBLE);
 	oWaveFormat.Format.wFormatTag			= WAVE_FORMAT_EXTENSIBLE;
 	oWaveFormat.Format.nChannels			= 2;
 	oWaveFormat.Format.nSamplesPerSec		= nSamplesPerSec;

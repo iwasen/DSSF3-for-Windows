@@ -129,25 +129,12 @@ void CAcf3dd::SetBitmap()
 	m_dcMem.FillRect(rect, &brushBkGrnd);
 
 	const POINT point[]{
-		{
-			.x = m_nScaleRight2,
-			.y = m_nScaleBottom2
-		},{
-			.x = m_nScaleRight,
-			.y = m_nScaleBottom
-		},{
-			.x = m_nScaleRight,
-			.y = m_nScaleTop
-		},{
-			.x = m_nScaleLeft,
-			.y = m_nScaleTop
-		},{
-			.x = m_nScaleLeft2,
-			.y = m_nScaleTop2
-		},{
-			.x = m_nScaleLeft2,
-			.y = m_nScaleBottom2
-		}
+		{ .x = m_nScaleRight2, .y = m_nScaleBottom2 },
+		{ .x = m_nScaleRight, .y = m_nScaleBottom },
+		{ .x = m_nScaleRight, .y = m_nScaleTop },
+		{ .x = m_nScaleLeft, .y = m_nScaleTop },
+		{ .x = m_nScaleLeft2, .y = m_nScaleTop2 },
+		{ .x = m_nScaleLeft2, .y = m_nScaleBottom2 }
 	};
 	m_dcMem.Polygon(point, ARRAY_SIZE(point));
 
@@ -485,7 +472,7 @@ void CAcf3dd::PaintSub(const DISPDATA *pDispData)
 				ptr = m_nTimeDataNum - 1;
 		}
 
-		int nPointCount = pDispData->m_pPointCount[ptr];
+		const int nPointCount = pDispData->m_pPointCount[ptr];
 		POINT *pPoint = pDispData->m_pPoint[ptr] + nPointCount - 1;
 		int j;
 		for (j = 0; j < nPointCount - 1; j++) {

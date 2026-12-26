@@ -93,11 +93,11 @@ void CWaveWnd::OnPaint()
 
 		if (m_nMouseMode == MOUSE_DRAG) {
 			CPoint point[5]{
-				{ m_pointDragStart },
+				m_pointDragStart,
 				{ m_pointDragStart.x, m_pointDragEnd.y },
-				{ m_pointDragEnd },
+				m_pointDragEnd,
 				{ m_pointDragEnd.x, m_pointDragStart.y },
-				{ m_pointDragStart }
+				m_pointDragStart
 			};
 			CPen *pPenOrg = m_dcMem2.SelectObject(&m_penDrag);
 			m_dcMem2.Polyline(point, 5);
@@ -164,10 +164,7 @@ void CWaveWnd::Initialize(int nChannel, LPCSTR pTitle, PFNGRAPH pCallBackFunc, L
 		REMARK_INFO remark{
 			.nRemark = 1,
 			.remarks{
-				{
-					.pen = NULL,
-					.text = pTitle
-				}
+				{ .pen = NULL, .text = pTitle }
 			}
 		};
 		m_wndRemark.Create(this);
@@ -434,8 +431,8 @@ void CWaveWnd::DispGraph(double fTotalTime, double fStartTime, double fDispTime,
 
 				POINT point[3]{
 					{ .x = x, .y = m_nScaleTop - 2 },
-					{ .x = x - 5,.y = m_nScaleTop - 9 },
-					{ .x = x + 5,.y = m_nScaleTop - 9 }
+					{ .x = x - 5, .y = m_nScaleTop - 9 },
+					{ .x = x + 5, .y = m_nScaleTop - 9 }
 				};
 				m_dcMem.SelectObject(&m_penGray);
 				m_dcMem.SelectObject(&m_brushMarker);
@@ -543,8 +540,8 @@ void CWaveWnd::OnMouseMove(UINT nFlags, CPoint point)
 			break;
 		case MOUSE_ZOOM_AREA:
 			{
-				CPoint pointStart{ point - m_pointZoomArea };
-				CPoint pointEnd{ pointStart + m_rectZoom.Size() };
+				CPoint pointStart(point - m_pointZoomArea);
+				CPoint pointEnd(pointStart + m_rectZoom.Size());
 
 				SGraphDrag drag{
 					.fStartX = (double)(pointStart.x - m_nScaleLeft) / m_nScaleWidth,

@@ -4,7 +4,6 @@
 #include "stdafx.h"
 #include "Rta.h"
 #include "ParentWnd.h"
-#include "Common.h"
 #include "Regist.h"
 #include "VerRes.h"
 

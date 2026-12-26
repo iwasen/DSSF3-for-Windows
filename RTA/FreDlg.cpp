@@ -5,8 +5,6 @@
 #include "RTA.h"
 #include "RtaDlg.h"
 #include "FreDlg.h"
-#include "WaveInEx.h"
-#include "WaveOutEx.h"
 #include "Regist.h"
 #include "MicCalDlg.h"
 #include "Directory.h"

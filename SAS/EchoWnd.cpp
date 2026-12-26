@@ -428,10 +428,7 @@ void CEchoWnd::DispEnergy(double totalTime, double startTime, double dispTime, c
 		REMARK_INFO remark{
 			.nRemark = 1,
 			.remarks{
-				{
-					.pen = NULL,
-					.text = m_sTitle
-				}
+				{ .pen = NULL, .text = m_sTitle }
 			}
 		};
 		m_wndRemark.DispRemarks(&remark);

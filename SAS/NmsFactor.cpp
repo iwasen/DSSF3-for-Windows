@@ -407,6 +407,8 @@ void CNmsFactor::DispGraph()
 		m_pGraphWave->m_fStartValue = m_fStartValueWave;
 		m_pGraphWave->m_fDispValue = m_fDispValueWave;
 		m_pGraphWave->m_pAcfCondition = &m_NmsConditionData.AcfCondition;
+		m_pGraphWave->m_pAcfMarkerRec = &m_pAcfMarkerRec;
+		m_pGraphWave->m_nAcfMarkerRec = &m_nAcfMarkerRec;
 		m_cGraph.AddPage(m_pGraphWave, IDD_GRAPH_WAVE, IDS_WAVE);
 
 		m_pGraphSpec = new CGraphSpec;

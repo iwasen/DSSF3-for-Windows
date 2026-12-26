@@ -3,7 +3,6 @@
 
 #include "stdafx.h"
 #include "FreqWnd.h"
-#include "common.h"
 #include "comres.h"
 #include "Dpi.h"
 
@@ -72,16 +71,9 @@ void CFreqWnd::Initialize(int nFontSize, LPCSTR pTitle, int nRemark, COLORREF fr
 		REMARK_INFO remark{
 			.nRemark = nRemark,
 			.remarks{
-				{
-					.pen = NULL,
-					.text = pTitle
-				},{
-					.pen = &m_penFreq,
-					.text = str1
-				},{
-					.pen = &m_penPhase,
-					.text = str2
-				}
+				{ .pen = NULL, .text = pTitle },
+				{ .pen = &m_penFreq, .text = str1 },
+				{ .pen = &m_penPhase, .text = str2 }
 			}
 		};
 		m_wndRemark.Create(this);

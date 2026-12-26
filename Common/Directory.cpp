@@ -1,6 +1,5 @@
 #include "stdafx.h"
 #include "Directory.h"
-#include <shlwapi.h>
 
 #if defined(_LANG_JPN)
 #define DATA_DIRECTORY	"YMEC\\DSSF3J"

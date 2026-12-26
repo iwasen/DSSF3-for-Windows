@@ -4,8 +4,6 @@
 #include "stdafx.h"
 #include "Rta.h"
 #include "DstDlg.h"
-#include "WaveInEx.h"
-#include "WaveOutEx.h"
 #include "Regist.h"
 #include "Directory.h"
 #include "Help\ContextHelp.h"

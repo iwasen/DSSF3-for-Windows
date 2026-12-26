@@ -79,25 +79,12 @@ void CFftWnd::DrawScale3dd(const FFTWINDOW *pFftWindow, int nLeft, int nTop, int
 	CPen *pPenOrg = m_dcMem.SelectObject(&m_penBlack);
 
 	const POINT point[]{
-		{
-			.x = nLeft2,
-			.y = nBottom2,
-		},{
-			.x = nLeft1,
-			.y = nBottom1,
-		},{
-			.x = nLeft1,
-			.y = nTop1,
-		},{
-			.x = nRight1,
-			.y = nTop1,
-		},{
-			.x = nRight2,
-			.y = nTop2,
-		},{
-			.x = nRight2,
-			.y = nBottom2,
-		}
+		{ .x = nLeft2, .y = nBottom2 },
+		{ .x = nLeft1, .y = nBottom1 },
+		{ .x = nLeft1, .y = nTop1 },
+		{ .x = nRight1, .y = nTop1 },
+		{ .x = nRight2, .y = nTop2 },
+		{ .x = nRight2, .y = nBottom2 }
 	};
 	m_dcMem.Polygon(point, ARRAY_SIZE(point));
 

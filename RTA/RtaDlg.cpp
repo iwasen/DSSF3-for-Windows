@@ -6,8 +6,6 @@
 #include "PresetDlg.h"
 #include "RtaDlg.h"
 #include "Mixer.h"
-#include "WaveInEx.h"
-#include "WaveOutEx.h"
 #include "VerRes.h"
 #include "SgDlg.h"
 #include "FftDlg.h"

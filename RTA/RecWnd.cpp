@@ -72,11 +72,11 @@ void CRecWnd::Initialize(int nFontSize, PFNGRAPH pCallBackFunc, LPARAM nCallBack
 	m_brushWhite.CreateSolidBrush(RGB(255, 255, 255));
 	m_brushSelectArea.CreateSolidBrush(RGB(192, 255, 255));
 
-	CString str;
 	LOGFONT font{
 		.lfHeight = CDpi::OriginalDpi(nFontSize, 88),
 		.lfCharSet = DEFAULT_CHARSET
 	};
+	CString str;
 	str.LoadString(IDS_DEFAULTFONT);
 	strcpy_s(font.lfFaceName, str);
 	m_Font.CreatePointFontIndirect(&font, &m_dcMem);
@@ -91,10 +91,7 @@ void CRecWnd::Initialize(int nFontSize, PFNGRAPH pCallBackFunc, LPARAM nCallBack
 		REMARK_INFO remark{
 			.nRemark = 1,
 			.remarks{
-				{
-					.pen = NULL,
-					.text = str
-				}
+				{ .pen = NULL, .text = str }
 			}
 		};
 		m_wndRemark.Create(this);

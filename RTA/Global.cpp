@@ -1,7 +1,5 @@
 #include "stdafx.h"
 #include "Rta.h"
-#include "WaveInEx.h"
-#include "WaveOutEx.h"
 #include "Mrnd.h"
 #include "DssData.h"
 

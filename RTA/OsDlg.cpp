@@ -5,7 +5,6 @@
 #include "Rta.h"
 #include "OsDlg.h"
 #include "OsCalDlg.h"
-#include "WaveInEx.h"
 #include "Regist.h"
 #include "Help\ContextHelp.h"
 

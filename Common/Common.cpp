@@ -293,7 +293,7 @@ BOOL ExecMMLib(CWnd *pWnd)
 			return TRUE;
 	}
 
-	MessageBoxID(pWnd, IDS_ERR_EXEC_MMLIB, MB_OK |MB_ICONEXCLAMATION);
+	MessageBoxID(pWnd, IDS_ERR_EXEC_MMLIB, MB_OK | MB_ICONEXCLAMATION);
 
 	return FALSE;
 }

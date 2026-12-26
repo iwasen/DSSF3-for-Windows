@@ -22,6 +22,7 @@ ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
 AppPublisher=Yoshimasa Electronic Inc.
 SetupIconFile=compiler:SetupClassicIcon.ico
+MinVersion=6.1
 
 [Languages]
 Name: "en"; MessagesFile: "compiler:Default.isl"

@@ -6,8 +6,6 @@
 #include "ImpulseDlg.h"
 #include "IRAssistDlg.h"
 #include "RtaDlg.h"
-#include "WaveInEx.h"
-#include "WaveOutEx.h"
 #include "Help\ContextHelp.h"
 
 #define N_SAMPLING_RATE		48000

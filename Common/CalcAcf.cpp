@@ -482,8 +482,6 @@ double GetAdjustPhi0(long folderID, long nPhi0RefData, double fPhi0RefLevel)
 	if (nPhi0RefData == SPL_ABSOLUTE)
 		return 0;
 
-	int i, j;
-
 	double fMaxPhi0 = 0;
 	AcfFactorData *pAcfFactorData;
 	CDbAcfFactor dbAcfFactor;
@@ -502,12 +500,12 @@ double GetAdjustPhi0(long folderID, long nPhi0RefData, double fPhi0RefLevel)
 
 		long nRec;
 		dbAcf.DBSelect(str, &nRec);
-		for (i = 0; ; i++) {
+		for (int i = 0; ; i++) {
 			if (!dbAcf.ReadRecNext(&dbAcfRec))
 				break;
 
 			if (dbAcfFactor.ReadRecID(dbAcfRec.nAcfID, &dbAcfFactorRec, NULL, &pAcfFactorData)) {
-				for (j = 0; j < dbAcfFactorRec.nAcfFactor; j++) {
+				for (int j = 0; j < dbAcfFactorRec.nAcfFactor; j++) {
 					if (pAcfFactorData[j].Acf.fPhi0 > fMaxPhi0)
 						fMaxPhi0 = pAcfFactorData[j].Acf.fPhi0;
 				}
@@ -522,7 +520,7 @@ double GetAdjustPhi0(long folderID, long nPhi0RefData, double fPhi0RefLevel)
 		if (!dbAcfFactor.ReadRecID(nPhi0RefData, &dbAcfFactorRec, NULL, &pAcfFactorData))
 			return 0;
 
-		for (j = 0; j < dbAcfFactorRec.nAcfFactor; j++) {
+		for (int j = 0; j < dbAcfFactorRec.nAcfFactor; j++) {
 			if (pAcfFactorData[j].Acf.fPhi0 > fMaxPhi0)
 				fMaxPhi0 = pAcfFactorData[j].Acf.fPhi0;
 		}
@@ -535,6 +533,7 @@ double GetAdjustPhi0(long folderID, long nPhi0RefData, double fPhi0RefLevel)
 long CalcNoiseSource(const NmsFactorData *pNmsFactorData, int nNmsFactorData, NoiseSrcData *pNoiseSrcData, const IdentCondition *pIdentCondition)
 {
 	long nNoiseTmpID = -1;
+
 	CDbNsTmp dbNsTmp;
 	if (!dbNsTmp.Open())
 		return nNoiseTmpID;

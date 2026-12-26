@@ -98,16 +98,9 @@ void CImpWnd::Initialize(int nFontSize, LPCSTR pTitle, int nRemark, COLORREF rgb
 		REMARK_INFO remark{
 			.nRemark = nRemark,
 			.remarks{
-				{
-					.pen = (nRemark > 1) ? &m_penWave : NULL,
-					.text = pTitle
-				},{
-					.pen = &m_penT0,
-					.text = str1
-				},{
-					.pen = &m_penT1,
-					.text = str2
-				}
+				{ .pen = (nRemark > 1) ? &m_penWave : NULL, .text = pTitle },
+				{ .pen = &m_penT0, .text = str1 },
+				{ .pen = &m_penT1, .text = str2 }
 			}
 		};
 

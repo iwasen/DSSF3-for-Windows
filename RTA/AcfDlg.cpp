@@ -7,9 +7,6 @@
 #include "MakeFilter.h"
 #include "FileIO.h"
 #include "FileDlg.h"
-#include "WaveInEx.h"
-#include "WaveOutEx.h"
-#include "WaveFile.h"
 #include "Regist.h"
 #include "Help\ContextHelp.h"
 
@@ -1260,10 +1257,10 @@ void CAcfDlg::OnBnClickedLaunchSa()
 	HWAVEDATA hWaveData = MakeWaveDataHandle(m_nSamplingRate, m_nBitsPerSample, m_nChannel, m_nWaveBufSize, m_pWaveBuf, NULL);
 	if (hWaveData != NULL) {
 		if (SaveACF(hWaveData)) {
-			STARTUPINFO si;
+			STARTUPINFO si{
+				.cb = sizeof(si)
+			};
 			PROCESS_INFORMATION pi;
-			ZeroMemory(&si, sizeof(si));
-			si.cb = sizeof(si);
 			CString sCommand = "SAS /ACF";
 			::CreateProcess(NULL, sCommand.GetBuffer(), NULL, NULL, FALSE, NORMAL_PRIORITY_CLASS, NULL, NULL, &si, &pi);
 			::CloseHandle(pi.hProcess);

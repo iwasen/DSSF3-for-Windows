@@ -64,13 +64,11 @@ void CAutoRecDlg::OnBnClickedButtonReference()
 	strcpy_s(dst_file, g_oSetData2.sAutoRecFolder);
 	BROWSEINFO binfo{
 		.hwndOwner = m_hWnd,
-		.pidlRoot = NULL,
 		.pszDisplayName = dst_file,
 		.lpszTitle = sTitle,
 		.ulFlags = BIF_RETURNONLYFSDIRS | BIF_USENEWUI,
 		.lpfn = &BrowseCallbackProc,
-		.lParam = (LPARAM)dst_file,
-		.iImage = 0
+		.lParam = (LPARAM)dst_file
 	};
 	LPITEMIDLIST idlist = ::SHBrowseForFolder(&binfo);
 	if (idlist) {

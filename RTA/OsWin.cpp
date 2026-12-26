@@ -564,16 +564,9 @@ void COsWin::DispTriggerLevel(int nTrigLevel, int nChannel, BOOL bDraw)
 			.bottom = y + 5
 		};
 		POINT point[3]{
-			{
-				.x = rect.left + 1,
-				.y = rect.top + 1
-			},{
-				.x = rect.right - 1,
-				.y = y
-			},{
-				.x = rect.left + 1,
-				.y = rect.bottom - 1
-			}
+			{ .x = rect.left + 1, .y = rect.top + 1 },
+			{ .x = rect.right - 1, .y = y },
+			{ .x = rect.left + 1, .y = rect.bottom - 1 }
 		};
 		m_dcMem2.SelectObject(nChannel == 0 ? &m_penLeft : &m_penRight);
 		m_dcMem2.SelectObject(&m_brushGreen);

@@ -240,19 +240,10 @@ void CParamWnd::DispRemark(LPCSTR pTitle, int nRemark)
 	REMARK_INFO remark{
 		.nRemark = nRemark,
 		.remarks{
-			{
-				.pen = NULL,
-				.text = pTitle
-			},{
-				.pen = &m_penAll,
-				.text = str1
-			},{
-				.pen = &m_penLeft,
-				.text = str2
-			},{
-				.pen = &m_penRight,
-				.text = str3
-			}
+			{ .pen = NULL, .text = pTitle },
+			{ .pen = &m_penAll, .text = str1 },
+			{ .pen = &m_penLeft, .text = str2 },
+			{ .pen = &m_penRight, .text = str3 }
 		}
 	};
 	m_wndRemark.DispRemarks(&remark);

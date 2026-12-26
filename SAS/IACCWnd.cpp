@@ -99,19 +99,10 @@ void CIACCWnd::Initialize(int nFontSize, LPCSTR pTitle, int nRemark)
 		REMARK_INFO remark{
 			.nRemark = nRemark,
 			.remarks{
-				{
-					.pen = &m_penData,
-					.text = pTitle
-				},{
-					.pen = &m_penIACC,
-					.text = "IACC"
-				},{
-					.pen = &m_penTIACC,
-					.text = str
-				},{
-					.pen = &m_penWIACC,
-					.text = "W_IACC"
-				}
+				{ .pen = &m_penData, .text = pTitle },
+				{ .pen = &m_penIACC, .text = "IACC" },
+				{ .pen = &m_penTIACC, .text = str },
+				{ .pen = &m_penWIACC, .text = "W_IACC" }
 			}
 		};
 		m_wndRemark.Create(this);

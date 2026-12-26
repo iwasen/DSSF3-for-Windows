@@ -69,9 +69,6 @@ BOOL CAcfScDlg::OnInitDialog()
 	m_cScColSpace = setData.AcfSC.nColSpace;
 	m_cScRowSpace = setData.AcfSC.nRowSpace;
 
-	if (!CheckMMLib())
-		m_cMMLIB.EnableWindow(FALSE);
-
 	EnableControl();
 
 	return TRUE;
@@ -141,6 +138,11 @@ void CAcfScDlg::SaveSetData()
 
 void CAcfScDlg::OnMmlib()
 {
+	if (!CheckMMLib()) {
+		if (!ExecMMLib(this))
+			return;
+	}
+
 	SaveSetData();
 
 	EndDialog(IDC_MMLIB);

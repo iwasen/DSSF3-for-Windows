@@ -9,8 +9,6 @@
 #include "IfaSet.h"
 #include "IfaSave.h"
 #include "IRAssistDlg.h"
-#include "WaveInEx.h"
-#include "WaveOutEx.h"
 #include "Regist.h"
 #include "Help\ContextHelp.h"
 

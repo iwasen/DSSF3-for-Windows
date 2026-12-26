@@ -73,13 +73,8 @@ void CMtfWnd::Initialize(int nFontSize, LPCSTR pTitle, int nRemark, COLORREF col
 		REMARK_INFO remark{
 			.nRemark = nRemark,
 			.remarks{
-				{
-					.pen = NULL,
-					.text = pTitle
-				},{
-					.pen = &m_penMtf,
-					.text = str1
-				}
+				{ .pen = NULL, .text = pTitle },
+				{ .pen = &m_penMtf, .text = str1 }
 			}
 		};
 		m_wndRemark.Create(this);

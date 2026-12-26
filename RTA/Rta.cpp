@@ -5,8 +5,6 @@
 #include "Rta.h"
 #include "RtaDlg.h"
 #include "ParentWnd.h"
-#include "WaveInEx.h"
-#include "WaveOutEx.h"
 #include "UpdateAp.h"
 #include "Mrnd.h"
 #include "FileIO.h"

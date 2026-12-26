@@ -3,9 +3,7 @@
 
 #include "stdafx.h"
 #include "RTA.h"
-#include "WaveEditWnd.h"
 #include "WaveEditManual.h"
-#include "Spline.h"
 
 #define COLOR_DATA	RGB(0, 0, 255)
 #define COLOR_SEL	RGB(255, 0, 0)

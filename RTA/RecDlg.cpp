@@ -5,12 +5,7 @@
 #include "Rta.h"
 #include "RtaDlg.h"
 #include "RecDlg.h"
-#include "WaveInEx.h"
-#include "WaveOutEx.h"
-#include "WaveFile.h"
-#include "AutoRec.h"
 #include "Help\ContextHelp.h"
-#include <shlwapi.h>
 
 #define REC_MODE_NONE	0
 #define REC_MODE_IN		1
@@ -606,8 +601,7 @@ void CRecDlg::OnZoomOutH()
 
 void CRecDlg::OnBnClickedFileLoad()
 {
-	CFileDialog fileDlg(TRUE, "wav", NULL,
-			OFN_HIDEREADONLY | OFN_NOCHANGEDIR,
+	CFileDialog fileDlg(TRUE, "wav", NULL, OFN_HIDEREADONLY | OFN_NOCHANGEDIR,
 			"Wave File (*.wav *.wavdssf)|*.wav;*.wavdssf|All Files (*.*)|*.*||", this, 0);
 
 	if (fileDlg.DoModal() == IDOK)
@@ -766,7 +760,6 @@ void CRecDlg::OnBnClickedFileSave()
 	}
 
 	CWaveFile waveFile;
-
 	waveFile.Create(fileDlg.GetPathName(), &waveFormat);
 	waveFile.Write(m_pWaveBuf, m_dwRecCount);
 }

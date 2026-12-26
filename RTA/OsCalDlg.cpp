@@ -4,7 +4,6 @@
 #include "stdafx.h"
 #include "RTA.h"
 #include "OsCalDlg.h"
-#include "WaveInEx.h"
 #include "Help\ContextHelp.h"
 
 // COsCalDlg ダイアログ
